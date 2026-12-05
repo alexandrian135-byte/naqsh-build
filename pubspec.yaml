@@ -1,0 +1,24 @@
+name: naqsh
+description: نقش - ملصق الفيلم إلى أيقونة مجلد، على الجهاز.
+publish_to: 'none'
+version: 1.1.2+6
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  poster_kit:
+    path: packages/poster_kit
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo.ttf
