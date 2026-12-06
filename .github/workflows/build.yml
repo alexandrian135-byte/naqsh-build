@@ -58,21 +58,21 @@ jobs:
         run: flutter build apk --release
 
       - name: Name the APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk "naqsh-1.1.3-arm64-release.apk"
+        run: cp build/app/outputs/flutter-apk/app-release.apk "naqsh-1.1.4-arm64-release.apk"
 
       - name: Upload the artifact
         uses: actions/upload-artifact@v4
         with:
-          name: naqsh-1.1.3-apk
-          path: naqsh-1.1.3-arm64-release.apk
+          name: naqsh-1.1.4-apk
+          path: naqsh-1.1.4-arm64-release.apk
           if-no-files-found: error
 
       - name: Publish the release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.3-${{ github.run_number }}
-          name: Naqsh 1.1.3 (build ${{ github.run_number }})
+          tag_name: v1.1.4-${{ github.run_number }}
+          name: Naqsh 1.1.4 (build ${{ github.run_number }})
           body: |
             Signed release APK for نقش, built from ${{ github.sha }}.
             Direct download: the asset below, no sign-in needed.
-          files: naqsh-1.1.3-arm64-release.apk
+          files: naqsh-1.1.4-arm64-release.apk

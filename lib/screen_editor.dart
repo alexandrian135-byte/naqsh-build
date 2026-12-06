@@ -782,6 +782,13 @@ class _EditorScreenState extends State<EditorScreen> {
   }
 
   // ---------------- tools ----------------
+  /// كل تعديل في لوحة الأدوات لازم يبلّغ الشاشة، وإلا المؤشر ما يتحركش
+  /// والصورة ما تتحدثش، وتبقى اللوحة كلها ميتة.
+  void _set(VoidCallback f) {
+    f();
+    s.touch();
+  }
+
   Widget _toolsPanel() {
     final f = s.folderShadow;
     final po = s.popoutShadow;
@@ -793,53 +800,53 @@ class _EditorScreenState extends State<EditorScreen> {
         _toolCard(
           title: 'ظل الفولدر',
           on: f.enabled,
-          onChanged: (v) => s.folderShadow = f.copyWith(enabled: v),
+          onChanged: (v) => _set(() => s.folderShadow = f.copyWith(enabled: v)),
           children: <Widget>[
             _sliderRow('المسافة', f.distance.round().toString(), f.distance, 0, 60,
-                (v) => s.folderShadow = f.copyWith(distance: v)),
+                (v) => _set(() => s.folderShadow = f.copyWith(distance: v))),
             _sliderRow('الضبابية', f.blur.round().toString(), f.blur, 0, 60,
-                (v) => s.folderShadow = f.copyWith(blur: v)),
+                (v) => _set(() => s.folderShadow = f.copyWith(blur: v))),
             _sliderRow('الشفافية', '${(f.opacity * 100).round()}%', f.opacity, 0, 1,
-                (v) => s.folderShadow = f.copyWith(opacity: v)),
+                (v) => _set(() => s.folderShadow = f.copyWith(opacity: v))),
           ],
         ),
         _toolCard(
           title: 'ظل الجزء البارز',
           on: po.enabled,
-          onChanged: (v) => s.popoutShadow = po.copyWith(enabled: v),
+          onChanged: (v) => _set(() => s.popoutShadow = po.copyWith(enabled: v)),
           children: <Widget>[
             _sliderRow('المسافة', po.distance.round().toString(), po.distance, 0, 60,
-                (v) => s.popoutShadow = po.copyWith(distance: v)),
+                (v) => _set(() => s.popoutShadow = po.copyWith(distance: v))),
             _sliderRow('الضبابية', po.blur.round().toString(), po.blur, 0, 60,
-                (v) => s.popoutShadow = po.copyWith(blur: v)),
+                (v) => _set(() => s.popoutShadow = po.copyWith(blur: v))),
             _sliderRow('الشفافية', '${(po.opacity * 100).round()}%', po.opacity, 0, 1,
-                (v) => s.popoutShadow = po.copyWith(opacity: v)),
+                (v) => _set(() => s.popoutShadow = po.copyWith(opacity: v))),
           ],
         ),
         _toolCard(
           title: 'ظل داخلي على حرف الفولدر',
           on: inn.enabled,
-          onChanged: (v) => s.innerShadow = inn.copyWith(enabled: v),
+          onChanged: (v) => _set(() => s.innerShadow = inn.copyWith(enabled: v)),
           children: <Widget>[
             _sliderRow('المسافة', inn.distance.round().toString(), inn.distance, 0, 40,
-                (v) => s.innerShadow = inn.copyWith(distance: v)),
+                (v) => _set(() => s.innerShadow = inn.copyWith(distance: v))),
             _sliderRow('الضبابية', inn.blur.round().toString(), inn.blur, 0, 50,
-                (v) => s.innerShadow = inn.copyWith(blur: v)),
+                (v) => _set(() => s.innerShadow = inn.copyWith(blur: v))),
           ],
         ),
         _toolCard(
           title: 'تدرّج يذوّب الصورة',
           on: g.enabled,
-          onChanged: (v) => s.gradient = g.copyWith(enabled: v),
+          onChanged: (v) => _set(() => s.gradient = g.copyWith(enabled: v)),
           children: <Widget>[
             _sliderRow('من', '${(g.from * 100).round()}%', g.from, 0, 1,
-                (v) => s.gradient = g.copyWith(from: v)),
+                (v) => _set(() => s.gradient = g.copyWith(from: v))),
             _sliderRow('إلى', '${(g.to * 100).round()}%', g.to, 0, 1,
-                (v) => s.gradient = g.copyWith(to: v)),
+                (v) => _set(() => s.gradient = g.copyWith(to: v))),
             _sliderRow('الزاوية', '${g.angle.round()}°', g.angle, 0, 360,
-                (v) => s.gradient = g.copyWith(angle: v)),
+                (v) => _set(() => s.gradient = g.copyWith(angle: v))),
             _sliderRow('القوة', '${(g.strength * 100).round()}%', g.strength, 0, 1,
-                (v) => s.gradient = g.copyWith(strength: v)),
+                (v) => _set(() => s.gradient = g.copyWith(strength: v))),
           ],
         ),
         _toolCard(
@@ -861,23 +868,23 @@ class _EditorScreenState extends State<EditorScreen> {
                           BlendChoice.softLight => 'ناعم',
                         },
                         selected: s.blend.choice == c,
-                        onTap: () => s.blend = s.blend.copyWith(choice: c),
+                        onTap: () => _set(() => s.blend = s.blend.copyWith(choice: c)),
                       ),
                     ),
                   ),
               ],
             ),
             _sliderRow('الشفافية', '${(s.blend.opacity * 100).round()}%', s.blend.opacity, 0, 1,
-                (v) => s.blend = s.blend.copyWith(opacity: v)),
+                (v) => _set(() => s.blend = s.blend.copyWith(opacity: v))),
           ],
         ),
         _toolCard(
           title: 'تلاشي الحافة',
           on: s.edgeSoft > 0,
-          onChanged: (v) => s.edgeSoft = v ? 0.02 : 0,
+          onChanged: (v) => _set(() => s.edgeSoft = v ? 0.02 : 0),
           children: <Widget>[
             _sliderRow('العرض', '${(s.edgeSoft * 100).round()}%', s.edgeSoft, 0, 0.12,
-                (v) => s.edgeSoft = v),
+                (v) => _set(() => s.edgeSoft = v)),
           ],
         ),
       ],
