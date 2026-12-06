@@ -269,6 +269,7 @@ public class MainActivity extends FlutterActivity {
                     byte[] mask = null;
                     String used = null;
                     boolean anyEmpty = false;
+                    double bestCov = 2.0;
                     for (String e : order) {
                         try {
                             byte[] r;
@@ -278,11 +279,19 @@ public class MainActivity extends FlutterActivity {
                                 r = segmentOnnx(e, bmp);
                             }
                             if (r != null && r.length > 0) {
-                                mask = r;
-                                used = e;
-                                break;
+                                // A mask that covers almost the whole poster is not a
+                                // subject: ML Kit returns that on a full-bleed scene.
+                                // Keep looking, and only take a clearly tighter mask.
+                                double cov = coverage(r);
+                                if (mask == null || (cov + 0.10 < bestCov && cov < 0.92)) {
+                                    mask = r;
+                                    used = e;
+                                    bestCov = cov;
+                                }
+                                if (bestCov <= 0.60) break;
+                            } else if (r != null) {
+                                anyEmpty = true; // engine ran but found no subject
                             }
-                            if (r != null) anyEmpty = true; // engine ran but found no subject
                         } catch (Throwable ignored) {
                         }
                     }
@@ -304,6 +313,14 @@ public class MainActivity extends FlutterActivity {
             }
             runOnUiThread(() -> result.success(m));
         }).start();
+    }
+
+    /** Fraction of the mask that is subject, 0..1. */
+    private static double coverage(byte[] a) {
+        if (a == null || a.length == 0) return 0.0;
+        int n = 0;
+        for (byte b : a) if ((b & 0xFF) >= 128) n++;
+        return (double) n / a.length;
     }
 
     /** One bundled ONNX engine: "modnet" (portrait matting), "u2net" (general

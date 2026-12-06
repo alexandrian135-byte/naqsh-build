@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -215,7 +216,10 @@ class _EditorScreenState extends State<EditorScreen> {
       );
 
   Widget _previewCard(PosterDocument? doc) {
-    final h = MediaQuery.of(context).size.height * 0.33;
+    // مربّع بقدر عرض الشاشة: الأيقونة 1024×1024، فالكادر المستطيل كان يقصّ
+    // أسفل الفولدر. لو الشاشة قصيرة نتركه ينزل تحت النصف شوية.
+    final side = MediaQuery.of(context).size.width - NS.page * 2;
+    final h = math.min(side, MediaQuery.of(context).size.height * 0.40);
     return SizedBox(
       height: h,
       child: Padding(
@@ -551,25 +555,6 @@ class _EditorScreenState extends State<EditorScreen> {
           ],
         ),
         const SizedBox(height: NS.md),
-        Row(
-          children: <Widget>[
-            ChipTile(label: 'طبّق', selected: false, onTap: () {
-              s.message = S.styleApplied;
-              s.touch();
-            }),
-            const SizedBox(width: NS.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  Text('طبّق على كل الفولدرات العادية',
-                      style: ntext(NT.small, w: FontWeight.w800), textAlign: TextAlign.right),
-                  Text('اللي عدّلتها بإيدك مش هتتغير', style: ntext(NT.tiny, color: NC.textDim)),
-                ],
-              ),
-            ),
-          ],
-        ),
       ],
     );
   }
@@ -1075,7 +1060,7 @@ class _EditorScreenState extends State<EditorScreen> {
           ),
           child: Row(
             children: <Widget>[
-              ChipTile(label: 'تغيير', selected: false, onTap: () {}),
+              ChipTile(label: 'تغيير', selected: false, onTap: () => Native.openFolder()),
               const Spacer(),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,

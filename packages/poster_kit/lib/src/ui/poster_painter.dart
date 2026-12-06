@@ -30,8 +30,18 @@ class PosterPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.width / plan.canvas.width;
+    // Fit the square canvas inside whatever box we are given. Scaling by width
+    // alone overflows a box that is wider than it is tall and the bottom of the
+    // folder gets clipped, which is what the on-screen preview was doing.
+    final scale = math.min(
+      size.width / plan.canvas.width,
+      size.height / plan.canvas.height,
+    );
     canvas.save();
+    canvas.translate(
+      (size.width - plan.canvas.width * scale) / 2,
+      (size.height - plan.canvas.height * scale) / 2,
+    );
     canvas.scale(scale);
 
     // The poster turns inside the face; the folder itself never does, so the
